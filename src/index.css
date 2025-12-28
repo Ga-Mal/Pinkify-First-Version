@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Removed oversized font-size: 2rem */
+}
+
+/* Fix Horizontal Scroll (Priority 1) */
+body {
+  margin: 0;
+  background: linear-gradient(to right, #fce7f3, #ede9fe);
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden; /* Critical Fix */
+  @apply bg-gray-50 text-gray-900 transition-colors duration-300;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
