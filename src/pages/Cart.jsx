@@ -44,6 +44,11 @@ export default function Cart() {
     });
   };
 
+  const submitForm = (e) => {
+    e.preventDefault();
+    handleCheckout();
+  }
+
   if (cart.length === 0) {
     return (
       <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4 transition-colors">
@@ -148,58 +153,58 @@ export default function Cart() {
           </div>
 
           {/* Order Summary */}
-          <div className="lg:col-span-4 mt-8 lg:mt-0">
-            <div className="bg-white rounded-2xl shadow-lg p-6 sticky top-24 border border-gray-100">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">
-                Order Summary
-              </h2>
-              <div className="flow-root">
-                <dl className="-my-4 text-sm divide-y divide-gray-200">
-                  <div className="py-4 flex items-center justify-between">
-                    <dt className="text-gray-600">Subtotal</dt>
-                    <dd className="font-medium text-gray-900">
-                      L.E {total.toFixed(2)}
-                    </dd>
-                  </div>
-                  <div className="py-4 flex items-center justify-between">
-                    <dt className="text-gray-600">Shipping</dt>
-                    <dd className="font-medium text-gray-900">Free</dd>
-                  </div>
-                  <div className="py-4 flex items-center justify-between border-t border-gray-200 pt-4">
-                    <dt className="text-base font-bold text-gray-900">
-                      Order Total
-                    </dt>
-                    <dd className="text-xl font-bold text-primary">
-                      L.E {total.toFixed(2)}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
+          <form className="lg:col-span-4 mt-8 lg:mt-0" onSubmit={submitForm}>
+            <div className="">
+              <div className="bg-white rounded-2xl shadow-lg p-6 sticky top-24 border border-gray-100">
+                <h2 className="text-lg font-bold text-gray-900 mb-4">
+                  Order Summary
+                </h2>
+                <div className="flow-root">
+                  <dl className="-my-4 text-sm divide-y divide-gray-200">
+                    <input type="text" placeholder="Full Name" className="w-full outline-purple-800 my-2 py-2 px-4 border rounded-[10px]" required />
+                    <input type="email" placeholder="Email" className="w-full outline-purple-800 my-2 py-2 px-4 border rounded-[10px]" required />
+                    <input type="text" placeholder="Address" className="w-full outline-purple-800 my-2 py-2 px-4 border rounded-[10px]" required />
+                    <input type="text" placeholder="Phone Number" className="w-full outline-purple-800 my-2 py-2 px-4 border rounded-[10px]" required />
+                    <div className="py-4 flex items-center justify-between">
+                      <dt className="text-gray-600">Subtotal</dt>
+                      <dd className="font-medium text-gray-900">
+                        L.E {total.toFixed(2)}
+                      </dd>
+                    </div>
+                    <div className="py-4 flex items-center justify-between">
+                      <dt className="text-gray-600">Shipping</dt>
+                      <dd className="font-medium text-gray-900">Free</dd>
+                    </div>
+                    <div className="py-4 flex items-center justify-between border-t border-gray-200 pt-4">
+                      <dt className="text-base font-bold text-gray-900">
+                        Order Total
+                      </dt>
+                      <dd className="text-xl font-bold text-primary">
+                        L.E {total.toFixed(2)}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
 
-              <div className="mt-6">
-                <button
-                  onClick={handleCheckout}
-                  className="w-full bg-purple-600 hover:bg-purple-800 text-white font-bold py-4 px-4 rounded-xl shadow-lg hover:shadow-xl hover:bg-primary-hover transition-all transform active:scale-95 flex justify-center items-center gap-2 cursor-pointer">
-                  Proceed to Checkout
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-5 w-5"
-                    viewBox="0 0 20 20"
-                    fill="currentColor">
-                    <path
-                      fillRule="evenodd"
-                      d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </button>
-              </div>
+                <div className="mt-6">
+                  <button type="submit" className="w-full bg-purple-600 hover:bg-purple-800 text-white font-bold py-4 px-4 rounded-xl shadow-lg hover:shadow-xl hover:bg-primary-hover transition-all transform active:scale-95 flex justify-center items-center gap-2 cursor-pointer">
+                    Proceed to Checkout
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                      <path
+                        fillRule="evenodd"
+                        d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </button>
+                </div>
 
-              <div className="mt-4 text-center text-xs text-gray-400">
-                Secure SSL Encrypted Transaction
+                <div className="mt-4 text-center text-xs text-gray-400">
+                  Secure SSL Encrypted Transaction
+                </div>
               </div>
             </div>
-          </div>
+          </form>
         </div>
       </div>
     </div>
