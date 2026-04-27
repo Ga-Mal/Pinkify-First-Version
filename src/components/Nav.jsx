@@ -116,7 +116,7 @@ export default function Nav() {
                       : "text-gray-500 hover:text-purple-600"
                   }`
                 }>
-                <FiLayout size={14} /> Dashboard
+                <FiLayout size={14} /> Management
               </NavLink>
             )}
           </div>
@@ -213,7 +213,7 @@ export default function Nav() {
               to="/management"
               onClick={() => setIsOpen(false)}
               className="block text-2xl font-black uppercase italic tracking-tighter text-gray-400">
-              Dashboard
+              Management
             </NavLink>
           )}
 
